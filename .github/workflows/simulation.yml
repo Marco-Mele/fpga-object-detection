@@ -1,0 +1,53 @@
+name: Simulation and specs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rtl-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Icarus Verilog 12 from Ubuntu 24.04; Vivado is not needed for the tests.
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Reference model and RTL tests
+        run: pytest -v --durations=10
+
+      - name: Example run on a photo
+        run: python scripts/run.py images/lemons.png --check --out results
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/
+
+  specs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install the OpenSpec command line
+        run: npm ci
+
+      - name: Validate specs and changes
+        run: npx openspec validate --all --strict
+        env:
+          OPENSPEC_TELEMETRY: "0"
