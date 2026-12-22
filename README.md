@@ -7,7 +7,9 @@ A Verilog design for the PYNQ-Z1 board (Zynq-7020) that finds the bright objects
 ## Where to find things
 
 - `doc/`: requirements, design, labelling algorithm, guidelines and the analysis of the university version (**read before changing the code**)
-- `rtl/`, `tb/`, `run_pipeline.py`, `generate_image.py`, `lavori/`: the university version, as delivered
+- `model/`, `tests/`: reference model and pytest suite (`pytest`)
+- `images/`: test photos
+- `rtl/`, `tb/`, `run_pipeline.py`, `generate_image.py`: the university version, as delivered
 
 ## License
 
