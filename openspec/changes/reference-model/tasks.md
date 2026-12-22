@@ -19,8 +19,8 @@
 
 ## 4. Test picture generator
 
-- [ ] 4.1 Replace `generate_image.py` with `scripts/generate_image.py` on top of `model/images.py`; verify that `python scripts/generate_image.py t.png` prints the expected count, opens no window, and that `--kind blobs --size 512 --seed 4` gives the same file twice (`test-image-generation`: all requirements)
+- [x] 4.1 Replace `generate_image.py` with `scripts/generate_image.py` on top of `model/images.py`; verify that `python scripts/generate_image.py t.png` prints the expected count, opens no window, and that `--kind blobs --size 512 --seed 4` gives the same file twice (`test-image-generation`: all requirements)
 
 ## 5. Integration check
 
-- [ ] 5.1 Run `pytest` and verify that the 8 model tests pass and the university flow (`run_pipeline.py`) is untouched
+- [x] 5.1 Run `pytest` and verify that the 8 model tests pass and the university flow (`run_pipeline.py`) is untouched
