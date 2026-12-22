@@ -11,5 +11,5 @@
 
 ## 3. Driver and documentation
 
-- [ ] 3.1 Create `pynq/object_detector.py`; verify that it compiles (`python -m py_compile`) and that `decode` reads a result stream encoded with `reference.encode_result`; state in the file that it has not run on a board (`fpga-implementation`: Board driver)
+- [x] 3.1 Create `pynq/object_detector.py`; verify that it compiles (`python -m py_compile`) and that `decode` reads a result stream encoded with `reference.encode_result`; state in the file that it has not run on a board (`fpga-implementation`: Board driver)
 - [ ] 3.2 Write `doc/verification.md` with the facts taken over from the university version, the tests, every Vivado figure with its report and what is not verified; verify that every number in it comes from a report in `build/` or from a test (NFR7)
