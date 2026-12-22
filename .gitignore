@@ -1,0 +1,37 @@
+# Simulation and synthesis output
+build/
+results/
+sim/
+*.vvp
+*.vcd
+*.fst
+*.wdb
+*.jou
+*.log
+*.pb
+*.str
+xsim.dir/
+.Xil/
+webtalk*
+vivado*.backup.*
+usage_statistics_webtalk.*
+clockInfo.txt
+
+# Node (OpenSpec command line)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives (the course submission and old backups are not published)
+*.zip

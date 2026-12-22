@@ -1,0 +1,10 @@
+{
+  "name": "fpga-object-detection",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tooling for the specifications (OpenSpec); the project itself is Verilog and Python",
+  "license": "MIT",
+  "devDependencies": {
+    "@fission-ai/openspec": "^2.2.0"
+  }
+}
