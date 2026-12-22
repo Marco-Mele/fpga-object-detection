@@ -1,0 +1,29 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  FPGA object detection for the PYNQ-Z1 board (Zynq-7020, xc7z020clg400-1):
+  a Verilog pipeline turns the RGB pixels of a photo into the bounding boxes
+  and the count of the bright objects; Python only reads, sends and draws.
+  Brownfield project: openspec/specs/ started from the university version
+  described in doc/original-analysis.md.
+
+  Before writing any artifact read doc/: doc/requirements.md (use cases,
+  processing rules PR1-PR10, FR1, NFR), doc/design.md (pipeline,
+  invariants I1-I6, stream formats, registers), doc/ccl-algorithm.md,
+  doc/original-analysis.md (problems K1-K8) and doc/guidelines.md. Do not
+  invent requirements that are not written there: report missing
+  information as an open question.
+
+  Language: everything is in English (artifacts, code, comments, commits).
+
+  Style: plain Verilog-2001, no vendor IP inside the detector, results
+  bit-exact with model/reference.py. Never state frequencies, resources or
+  board results that a tool has not measured.
+
+rules:
+  tasks:
+    - Every task is small and verified by a pytest test, a simulation or a command.
+    - "One task at a time, in pipeline order: reference model, each RTL module with its testbench, whole design, host scripts, Vivado."
+  specs:
+    - Cite the IDs from doc/ (PR1, FR1, NFR2, UC1, I3, K2...) in the scenarios.
