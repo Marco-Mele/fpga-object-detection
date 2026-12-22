@@ -2,11 +2,11 @@
 
 ## 1. Pixel stages
 
-- [ ] 1.1 Create the stream drivers `tb/axis_source.v` and `tb/axis_sink.v` (input and output files, random pauses, timeout); verify that they compile with `iverilog -g2005 -Wall` (`detector-interface`, `simulation-flow`: Simulation timeout)
-- [ ] 1.2 Create `rtl/rgb_to_gray.v` and its testbench; verify with `test_rgb_to_gray` at three pause settings, primary colours and grey levels included (`binary-image`: Grey conversion)
-- [ ] 1.3 Create `rtl/box_downscale.v` and its testbench; verify with `test_box_downscale_all_scales` on frames of 128, 1024, 256, 512 and 128 pixels in one run (`binary-image`: Working resolution in the detector)
-- [ ] 1.4 Create `rtl/threshold.v` and its testbench; verify with `test_threshold`, thresholds changed as soon as a frame ends (`binary-image`: Threshold; `detector-interface`: Settings apply from the next frame)
-- [ ] 1.5 Create `rtl/majority3x3.v` and its testbench; verify with `test_majority3x3`, edges included (`binary-image`: Noise filter)
+- [x] 1.1 Create the stream drivers `tb/axis_source.v` and `tb/axis_sink.v` (input and output files, random pauses, timeout); verify that they compile with `iverilog -g2005 -Wall` (`detector-interface`, `simulation-flow`: Simulation timeout)
+- [x] 1.2 Create `rtl/rgb_to_gray.v` and its testbench; verify with `test_rgb_to_gray` at three pause settings, primary colours and grey levels included (`binary-image`: Grey conversion)
+- [x] 1.3 Create `rtl/box_downscale.v` and its testbench; verify with `test_box_downscale_all_scales` on frames of 128, 1024, 256, 512 and 128 pixels in one run (`binary-image`: Working resolution in the detector)
+- [x] 1.4 Create `rtl/threshold.v` and its testbench; verify with `test_threshold`, thresholds changed as soon as a frame ends (`binary-image`: Threshold; `detector-interface`: Settings apply from the next frame)
+- [x] 1.5 Create `rtl/majority3x3.v` and its testbench; verify with `test_majority3x3`, edges included (`binary-image`: Noise filter)
 
 ## 2. Labeller
 
