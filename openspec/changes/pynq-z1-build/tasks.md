@@ -7,7 +7,7 @@
 
 ## 2. PYNQ-Z1 design
 
-- [ ] 2.1 Create `scripts/vivado/pynq_z1_ps7.tcl` (PS settings from the PYNQ-Z1 base overlay, source named) and `scripts/vivado/build_pynq_z1.tcl`; verify by running it from `build/`: `object_detector.bit`, `object_detector.hwh` and `address_map.txt` in `build/pynq_z1/`, timing met, `axi_dma_0` and `detector_0` named in the handoff file (`fpga-implementation`: PYNQ-Z1 design, Overlay files, Vivado scripts without machine paths)
+- [x] 2.1 Create `scripts/vivado/pynq_z1_ps7.tcl` (PS settings from the PYNQ-Z1 base overlay, source named) and `scripts/vivado/build_pynq_z1.tcl`; verify by running it from `build/`: `object_detector.bit`, `object_detector.hwh` and `address_map.txt` in `build/pynq_z1/`, timing met, `axi_dma_0` and `detector_0` named in the handoff file (`fpga-implementation`: PYNQ-Z1 design, Overlay files, Vivado scripts without machine paths)
 
 ## 3. Driver and documentation
 
