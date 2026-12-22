@@ -2,8 +2,8 @@
 
 ## 1. Out-of-context implementation
 
-- [ ] 1.1 Create `scripts/vivado/ooc.xdc` and `scripts/vivado/implement_ooc.tcl`; verify by running it from `build/` with Vivado 2024.1: reports and netlist in `build/vivado_ooc/`, worst setup and hold slack not negative at 10 ns (`fpga-implementation`: Out-of-context implementation)
-- [ ] 1.2 Verify with `pytest tests/test_system.py --sim vivado --netlist build/vivado_ooc/object_detector_axi_funcsim.v`, and that `--netlist` with Icarus Verilog stops with exit code 4 (`fpga-implementation`: Netlist simulation)
+- [x] 1.1 Create `scripts/vivado/ooc.xdc` and `scripts/vivado/implement_ooc.tcl`; verify by running it from `build/` with Vivado 2024.1: reports and netlist in `build/vivado_ooc/`, worst setup and hold slack not negative at 10 ns (`fpga-implementation`: Out-of-context implementation)
+- [x] 1.2 Verify with `pytest tests/test_system.py --sim vivado --netlist build/vivado_ooc/object_detector_axi_funcsim.v`, and that `--netlist` with Icarus Verilog stops with exit code 4 (`fpga-implementation`: Netlist simulation)
 
 ## 2. PYNQ-Z1 design
 
