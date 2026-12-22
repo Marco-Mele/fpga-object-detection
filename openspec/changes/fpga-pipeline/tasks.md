@@ -16,8 +16,8 @@
 
 ## 3. Whole design
 
-- [ ] 3.1 Create `rtl/object_detector.v` (the five stages, `tlast` check) and `rtl/object_detector_axi.v` (registers), and the system testbench; verify with `test_photos` (`object-boxes`: Count; `detector-interface`: Control registers, Status after each frame)
-- [ ] 3.2 Verify with `test_all_sizes_and_settings`, `test_back_to_back_frames` and `test_frame_error_flag` (`detector-interface`: Pixel stream, Frame end check, Settings apply from the next frame; `design-verification`: Whole design)
+- [x] 3.1 Create `rtl/object_detector.v` (the five stages, `tlast` check) and `rtl/object_detector_axi.v` (registers), and the system testbench; verify with `test_photos` (`object-boxes`: Count; `detector-interface`: Control registers, Status after each frame)
+- [x] 3.2 Verify with `test_all_sizes_and_settings`, `test_back_to_back_frames` and `test_frame_error_flag` (`detector-interface`: Pixel stream, Frame end check, Settings apply from the next frame; `design-verification`: Whole design)
 
 ## 4. Host
 
