@@ -10,9 +10,9 @@
 
 ## 2. Labeller
 
-- [ ] 2.1 Create `rtl/ccl_bbox.v` (labelling, merges, boxes, resolve, output, overflow) and its testbench; verify with `test_corner_cases` and `test_minimal_ne_case_box` (`component-labelling`: Objects found in the detector, Label capacity; `design-verification`: Labeller corner cases)
-- [ ] 2.2 Verify with `test_random_images` (400 pictures) and `test_random_pauses` (`design-verification`: Word-for-word comparison, Random pauses)
-- [ ] 2.3 Verify with `test_size_filter_changes_between_frames` and `test_noise_and_performance` (`object-boxes`: Size filter; `component-labelling`: One pixel per clock)
+- [x] 2.1 Create `rtl/ccl_bbox.v` (labelling, merges, boxes, resolve, output, overflow) and its testbench; verify with `test_corner_cases` and `test_minimal_ne_case_box` (`component-labelling`: Objects found in the detector, Label capacity; `design-verification`: Labeller corner cases)
+- [x] 2.2 Verify with `test_random_images` (400 pictures) and `test_random_pauses` (`design-verification`: Word-for-word comparison, Random pauses)
+- [x] 2.3 Verify with `test_size_filter_changes_between_frames` and `test_noise_and_performance` (`object-boxes`: Size filter; `component-labelling`: One pixel per clock)
 
 ## 3. Whole design
 
