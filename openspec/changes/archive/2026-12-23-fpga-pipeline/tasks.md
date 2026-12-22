@@ -27,4 +27,4 @@
 
 ## 5. Integration check
 
-- [ ] 5.1 Run `pytest` with Icarus Verilog and `pytest --sim vivado --vivado-dir=<folder>` with Vivado, and verify that all 41 tests pass with both
+- [x] 5.1 Run `pytest` with Icarus Verilog and `pytest --sim vivado --vivado-dir=<folder>` with Vivado, and verify that all 41 tests pass with both

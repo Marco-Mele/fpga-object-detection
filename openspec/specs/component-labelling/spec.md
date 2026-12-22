@@ -6,48 +6,50 @@ Describes how the object pixels are grouped into objects: sets of pixels connect
 
 ## Requirements
 
-### Requirement: Provisional labels in hardware
-The labelling hardware SHALL return one label per pixel of the 128 x 128 binary image, in raster order: 0 for background, otherwise the smallest label among the already labelled west, north-west, north and north-east neighbours, or a new label, one higher than the last one given, when none of them is labelled (K2).
-
-#### Scenario: First object pixel
-- **GIVEN** no object pixel has been labelled in the frame
-- **WHEN** an object pixel arrives
-- **THEN** it gets label 1
-
-#### Scenario: Pixel next to a labelled one
-- **GIVEN** the west neighbour has label 3 and the other three neighbours are background
-- **WHEN** an object pixel arrives
-- **THEN** it gets label 3
-
-#### Scenario: Background
-- **WHEN** a background pixel arrives
-- **THEN** it gets label 0
-
-### Requirement: Labelling stream
-The labelling hardware SHALL take the binary image as an AXI4-Stream of one bit per pixel, with `tuser` on the first pixel of the frame and `tlast` on the last pixel of every row, and SHALL send the 16-bit labels on an AXI4-Stream with the same `tuser` and `tlast` marks.
-
-#### Scenario: Row end
-- **WHEN** the last pixel of a row is sent with `tlast`
-- **THEN** its label comes out with `tlast`
-
-#### Scenario: New frame
-- **WHEN** a pixel arrives with `tuser`
-- **THEN** the labels of the new frame start again from 1
-
-### Requirement: Equivalences resolved by the host
-The host SHALL merge the labels of every pair of 8-adjacent object pixels, keeping the smaller label of each set, so that every set of 8-connected object pixels ends with a single label (PR5, K2).
+### Requirement: Objects found in the detector
+The detector SHALL find every set of 8-connected object pixels of the 128 x 128 binary image in a single pass over the stream, without storing the image, and report each set as one object (PR5, FR1, Q1).
 
 #### Scenario: U shape
-- **GIVEN** a U-shaped object whose two arms received labels 1 and 2
-- **WHEN** the labels are merged
-- **THEN** every pixel of the U has label 1 (PR5)
+- **GIVEN** a U-shaped object whose two arms meet only at the bottom
+- **WHEN** it is processed
+- **THEN** one object is reported (PR5)
 
 #### Scenario: Corner contact
 - **GIVEN** two object pixels that touch only at a corner
-- **WHEN** the labels are merged
-- **THEN** they have the same label (PR5)
+- **WHEN** they are processed
+- **THEN** they belong to the same object (PR5)
 
 #### Scenario: Separate objects
 - **GIVEN** two objects with at least one background pixel between them in every direction
-- **WHEN** the labels are merged
-- **THEN** they keep different labels (PR5)
+- **WHEN** they are processed
+- **THEN** two objects are reported (PR5)
+
+#### Scenario: Minimal north-east case
+- **GIVEN** the pixels (2, 0), (1, 1), (2, 1), (0, 2) and (2, 2), shifted to start at (10, 10), and a 1 x 1 minimum size
+- **WHEN** they are processed
+- **THEN** one object is reported, with box x 10–12 and y 10–12 (PR5, K8)
+
+### Requirement: Label capacity
+The detector SHALL use at most 1023 provisional labels per frame; a frame that needs more SHALL be flagged as overflow in its result, and its closing word SHALL still be sent (PR10).
+
+#### Scenario: 1023 labels
+- **GIVEN** a frame of 1023 isolated object pixels and a 1 x 1 minimum size
+- **WHEN** it is processed
+- **THEN** 1023 objects are reported and the overflow flag is clear (PR10)
+
+#### Scenario: 1024 labels
+- **GIVEN** a frame of 1024 isolated object pixels
+- **WHEN** it is processed
+- **THEN** the overflow flag is set and the closing word is sent (PR10)
+
+### Requirement: One pixel per clock
+The detector SHALL accept one input pixel per clock cycle, pausing the input only while it merges two labels and while it sends the results of a frame (NFR3).
+
+#### Scenario: Photo
+- **WHEN** a 1024 x 1024 photo is processed
+- **THEN** the frame takes at least 1,048,576 and fewer than 1,050,576 clock cycles from its first pixel to its closing word (NFR3)
+
+#### Scenario: Dense noise
+- **GIVEN** 128 x 128 binary frames of random noise with densities from 10% to 70%
+- **WHEN** they are labelled
+- **THEN** every frame takes fewer than 32,768 clock cycles, twice its number of pixels (NFR3)
