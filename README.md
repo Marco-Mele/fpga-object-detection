@@ -2,7 +2,16 @@
 
 A Verilog design for the PYNQ-Z1 board (Zynq-7020) that finds the bright objects on a dark background in a photo, draws a box around each one and counts them, with the whole processing in the FPGA.
 
-> **Work in progress.** The repository still holds the university version, where the FPGA only labels the pixels and Python does the rest. It is being rewritten from there: the requirements and the design come first, then the specs (OpenSpec), then the code.
+> **Work in progress.** The whole processing now runs in the detector and is verified in simulation against the reference model; the implementation for the PYNQ-Z1 board comes next.
+
+## Run
+
+```bash
+pip install -r requirements.txt
+python scripts/run.py images/lemons.png --check
+```
+
+Icarus Verilog must be on `PATH` or in `ICARUS_BIN`; `--sim vivado` uses the Vivado simulator, `--sim model` only the reference model. The pictures with the boxes go to `results/`.
 
 ## Where to find things
 
@@ -10,7 +19,8 @@ A Verilog design for the PYNQ-Z1 board (Zynq-7020) that finds the bright objects
 - `model/`, `tests/`: reference model and pytest suite (`pytest`)
 - `images/`: test photos
 - `scripts/generate_image.py`: synthetic test pictures
-- `rtl/`, `tb/`, `run_pipeline.py`: the university version, as delivered
+- `rtl/`, `tb/`: the detector in Verilog and its testbenches
+- `scripts/run.py`: reads the pictures, runs the detector in simulation and draws the boxes
 
 ## License
 

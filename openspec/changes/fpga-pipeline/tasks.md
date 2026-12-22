@@ -21,8 +21,8 @@
 
 ## 4. Host
 
-- [ ] 4.1 Create `scripts/run.py` (picture checks, stretch, packing, simulation, decoding, report, pictures in `results/`, `--check`, `--show`, `--sim model`); verify with `python scripts/run.py images/*.png --check` (exit code 0, expected counts) and with a missing picture (exit code 2) (`picture-input`, `result-output`, `simulation-flow`)
-- [ ] 4.2 Remove `run_pipeline.py`, `rtl/ccl_core.v` and `tb/ccl_tb.v`; verify with `git grep -n "ccl_core\|run_pipeline" -- rtl tb scripts model tests` (no result expected)
+- [x] 4.1 Create `scripts/run.py` (picture checks, stretch, packing, simulation, decoding, report, pictures in `results/`, `--check`, `--show`, `--sim model`); verify with `python scripts/run.py images/*.png --check` (exit code 0, expected counts) and with a missing picture (exit code 2) (`picture-input`, `result-output`, `simulation-flow`)
+- [x] 4.2 Remove `run_pipeline.py`, `rtl/ccl_core.v` and `tb/ccl_tb.v`; verify with `git grep -n "ccl_core\|run_pipeline" -- rtl tb scripts model tests` (no result expected)
 - [ ] 4.3 Add the GitHub Actions workflow (Icarus Verilog, pytest, one photo with `--check`, `openspec validate --all --strict`); verify that the same commands pass locally
 
 ## 5. Integration check
